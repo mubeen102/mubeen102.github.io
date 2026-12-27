@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ایم ایم ڈیجی کھاتہ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Noto Naskh Arabic',Tahoma,sans-serif}
+body{margin:0;background:#F3F0E6;color:#222}
+:root{--green:#013A2E;--green2:#065A46;--gold:#C9A227;--gold2:#FFD97A}
+/* === HEADER - Bilkul Photo Jaisa === */
+header{background:linear-gradient(135deg,#013A2E,#065A46);color:#fff;padding:14px 12px 16px;text-align:center;position:relative;border-bottom:4px solid var(--gold)}
+.logo{position:absolute;right:12px;top:12px;width:68px;height:68px;border:2px solid var(--gold);border-radius:50%;background:#013A2E;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo b{font-size:21px;font-family:serif;line-height:1}
+.logo span{font-size:6.5px;color:var(--gold2);letter-spacing:0.5px}
+header h1{margin:0;font-size:27px}
+header p{margin:2px 0 0;font-size:18px}
+header small{color:var(--gold2);letter-spacing:3px;font-size:10px}
+/* === NAV === */
+nav{display:flex;background:#fff;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:99;box-shadow:0 2px 8px #0002}
+nav button{flex:1;padding:12px 2px;border:0;background:none;font-size:15px;font-weight:700;color:#555;cursor:pointer}
+nav button.on{background:#013A2E;color:#fff;border-radius:0 0 10px 10px}
+main{padding:12px;max-width:600px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 10px #0001;border-top:5px solid var(--green)}
+.card.cin{border-top-color:#1E8449}.card.cout{border-top-color:#C0392B}.card.cud{border-top-color:#D68910}.card.call{border-top-color:#2471A3}
+h3{margin:4px 0 10px;color:var(--green);font-size:21px}
+input,select{width:100%;padding:11px;border:1.5px solid #D8D0B0;border-radius:10px;font-size:17px;margin-bottom:8px;background:#FFFDF5}
+.btn{width:100%;color:#fff;border:0;padding:13px;border-radius:10px;font-size:17px;font-weight:700;margin-top:6px;cursor:pointer}
+.b-in{background:#1E8449}.b-out{background:#C0392B}.b-ud{background:#D68910}.b-st{background:var(--green)}.b-share{background:#25A244}.b-pdf{background:#2471A3}.b-img{background:#7D3C98}.b-copy{background:#5D6D7E}
+.tot{display:flex;justify-content:space-between;padding:6px 0;font-size:18px}
+.in{color:#1E8449}.out{color:#C0392B}
+.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:8px 0}
+.edt{border:0;background:none;color:#2471A3;font-size:18px;cursor:pointer}.del{border:0;background:none;color:#C0392B;font-size:20px;cursor:pointer}
+.hide{display:none!important}
+.big{display:flex;gap:8px;margin-bottom:14px}
+.big div{flex:1;border-radius:14px;padding:12px;text-align:center;color:#fff;font-weight:700}
+.big b{display:block;font-size:22px}
+.g1{background:#1E8449}.g2{background:#C0392B}.g3{background:#2471A3}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.act-grid .btn{font-size:15px;padding:11px 6px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#013A2E;color:#FFD97A;padding:10px 18px;border-radius:10px;font-weight:700;z-index:9999}
+.modal-bg{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:9998;padding:16px}
+.modal-box{background:#fff;border-radius:14px;padding:18px;max-width:380px;width:100%;text-align:center;border-top:6px solid var(--green)}
+.modal-btns{display:flex;gap:10px;margin-top:14px}.modal-btns button{flex:1;padding:10px;border:0;border-radius:8px;font-weight:700}
+/* === STATEMENT - Photo Jaisa === */
+.pdf-page{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px #0002}
+.st-head{background:linear-gradient(135deg,#013A2E,#065A46);color:#fff;padding:18px 12px;text-align:center;position:relative;border-bottom:4px solid var(--gold)}
+.st-head h2{margin:0;font-size:26px}.st-head p{margin:2px 0;font-size:19px}
+.st-date{display:flex;justify-content:space-between;background:#EFF6F1;border:1px solid #D0E5D8;border-radius:10px;margin:12px;padding:10px;font-weight:700;color:#013A2E}
+.st-boxes{display:flex;gap:8px;padding:0 12px}
+.st-box{flex:1;border-radius:10px;padding:10px;text-align:center;border:1px solid #ddd}
+.st-box.a{background:#EAF7EF}.st-box.k{background:#FDECEC}.st-box.b{background:#FFF3E6}
+.st-box b{display:block;font-size:19px}
+table.st{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+table.st th{background:#013A2E;color:#fff;padding:9px 4px}table.st td{border-bottom:1px solid #eee;padding:8px 4px;text-align:center}
+.badge{padding:3px 10px;border-radius:6px;color:#fff;font-size:13px}.badge.in{background:#1E8449}.badge.out{background:#D32F2F}
+.st-foot{background:#013A2E;color:#fff;text-align:center;padding:12px;border-top:4px solid var(--gold)}
+.stamp2{border:1.5px solid #013A2E;border-radius:20px;padding:4px 18px;display:inline-block;margin:10px auto;font-weight:700;direction:ltr}
+.khbar{display:flex;justify-content:space-between;align-items:center;background:#FFF6D6;border-bottom:2px solid var(--gold);padding:9px 14px;font-size:16px;cursor:pointer;color:#013A2E}
+.khbar span:last-child{font-size:13px;color:#8a6d00}
+#printArea{display:none}
+@page{size:A4;margin:0}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important}}
+.rs img{width:100%;border:1px solid #ddd;border-radius:8px;margin-bottom:8px}
+.toast{z-index:10003!important}#confirmBox{z-index:10002}
+.gear{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:#013A2E;color:#fff;font-size:22px}
+#sqWrap{margin-bottom:10px}#sqWrap input{margin:0}
+.lock{position:fixed;inset:0;background:linear-gradient(135deg,#013A2E,#065A46);z-index:10004;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.lock input{width:220px;text-align:center;font-size:26px;letter-spacing:8px}
+body.dark{background:#111614;color:#ddd}
+body.dark .card,body.dark .modal-box,body.dark nav,body.dark .khbar{background:#1c2320;color:#ddd}
+body.dark nav button{color:#aaa}body.dark nav button.on{color:#fff}
+body.dark input,body.dark select{background:#26302c;color:#eee;border-color:#3a4640}
+body.dark h3{color:#8fd6b8}body.dark .item{border-color:#2d3833}body.dark .khbar{color:#FFD97A}
+body{padding-top:22px}nav{top:22px!important;overflow-x:auto}nav button{flex:0 0 auto!important;padding:12px 14px!important;white-space:nowrap}
+#tick{position:fixed;top:0;left:0;right:0;height:22px;background:#013A2E;color:#FFD97A;font-size:12px;line-height:22px;overflow:hidden;white-space:nowrap;z-index:10006;direction:ltr;border-bottom:1px solid #C9A227}
+#tick span{display:inline-block;padding-left:100%;animation:tk 16s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+.vr{display:flex;gap:6px}.vr input{margin:0 0 6px}
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#0E4D4A 0%,#08142B 70%);z-index:10005;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 20px 36px;color:#fff;transition:opacity .7s}
+#splash .sp-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#splash .lg{width:118px;height:118px;border:3px solid #D4AF37;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#08142B;box-shadow:0 0 30px #D4AF3755;animation:zin 1.1s ease-out both}
+#splash .lg b{font:700 38px Georgia,serif;color:#fff}#splash .lg span{font-size:9px;color:#D4AF37;letter-spacing:1px}
+#splash h2{margin:0;font-size:30px;animation:fin 1s .3s both}
+.sp-tag{color:#D4AF37;font-size:17px;animation:fin 1s .6s both}
+.sp-bar{width:150px;height:4px;background:#ffffff22;border-radius:4px;overflow:hidden;margin-top:18px}
+.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D4AF37,#FFE08A);animation:ld 2.6s ease-in-out forwards}
+.sp-ft{text-align:center;display:flex;flex-direction:column;gap:3px;animation:fin 1s .9s both}
+.sp-ft small{color:#9fb3c8;font-size:12px;letter-spacing:1px}.sp-ft b{font:600 20px Georgia,serif;color:#FFE08A}.sp-ft span{color:#cfd8e3;font-size:13px}
+@keyframes zin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ld{to{width:100%}}
+.lock{background:radial-gradient(circle at 50% 35%,#0E4D4A 0%,#08142B 70%)}
+#tick a{color:#FFE08A;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="tick"><span><a href="#" onclick="callNow();return false">📞 +923026720607</a> &nbsp;•&nbsp; <a href="#" onclick="waNow();return false">💬 WhatsApp</a> &nbsp;•&nbsp; Powered &amp; Developed by Muhammad Mubeen &nbsp;•&nbsp; M.M Digi Khata &nbsp;•&nbsp; <a href="#" onclick="callNow();return false">📞 +923026720607</a> &nbsp;•&nbsp; <a href="#" onclick="waNow();return false">💬 WhatsApp</a> &nbsp;•&nbsp; Powered &amp; Developed by Muhammad Mubeen</span></div>
+<div id="splash"><div class="sp-in"><div class="lg"><b>M.M</b><span>M.M DIGI KHATA</span></div><h2>ایم ایم ڈیجی کھاتہ</h2><div class="sp-tag">درست حساب، آسان زندگی</div><div class="sp-bar"><i></i></div></div><div class="sp-ft"><small>POWERED &amp; DEVELOPED BY</small><b>Muhammad Mubeen</b><span dir="ltr">+923026720607</span></div></div>
+<header>
+<button class="gear" onclick="openSet()">⚙️</button>
+<div class="logo"><b>M.M</b><span>M.M DIGI KHATA</span></div>
+<h1>ایم ایم ڈیجی کھاتہ</h1>
+<p>درست حساب، آسان زندگی</p>
+<small>ACCOUNT STATEMENT</small>
+</header>
+<div class="khbar" onclick="openKh()"><span>📒 <b id="khName"></b></span><span>کھاتے بدلیں / نیا کھاتہ ▾</span></div>
+<nav>
+<button id="t1" class="on" onclick="tab(1)">آمدنی</button>
+<button id="t2" onclick="tab(2)">خرچہ</button>
+<button id="t3" onclick="tab(3)">ادھار</button>
+<button id="t6" onclick="tab(6)">انوائسز</button>
+<button id="t7" onclick="tab(7)">ایکسپینسز</button>
+<button id="t4" onclick="tab(4)">کل حساب</button>
+<button id="t5" onclick="tab(5)">اسٹیٹمنٹ</button>
+</nav>
+<main>
+<div id="sqWrap"><input id="sq" placeholder="🔍 تلاش کریں (رقم، تفصیل، نام، تاریخ)" oninput="SQ=this.value.trim().toLowerCase();render()"></div>
+<section id="p1">
+<div class="card cin"><h3>نئی آمدنی</h3><input id="iAmt" type="number" placeholder="رقم"><input id="iNote" placeholder="تفصیل"><input id="iDate" type="date"><button class="btn b-in" onclick="addD('in')">آمدنی محفوظ کریں</button></div>
+<div class="card cin"><h3>آج کی آمدنی</h3><div id="iToday"></div></div>
+<div class="card cin"><h3>تمام آمدنی</h3><div id="iList"></div></div>
+</section>
+<section id="p2" class="hide">
+<div class="card cout"><h3>نیا خرچہ</h3><input id="oAmt" type="number" placeholder="رقم"><input id="oNote" placeholder="تفصیل"><input id="oDate" type="date"><button class="btn b-out" onclick="addD('out')">خرچہ محفوظ کریں</button></div>
+<div class="card cout"><h3>آج کا خرچہ</h3><div id="oToday"></div></div>
+<div class="card cout"><h3>تمام خرچے</h3><div id="oList"></div></div>
+</section>
+<section id="p3" class="hide">
+<div class="card cud"><h3>ادھار کا اندراج</h3><input id="uName" placeholder="نام"><select id="uType"><option value="gave">میں نے دیا</option><option value="took">میں نے لیا</option><option value="back">واپسی ملی</option><option value="paid">میں نے واپس کیا</option></select><input id="uAmt" type="number" placeholder="رقم"><input id="uNote" placeholder="تفصیل"><input id="uDate" type="date"><button class="btn b-ud" onclick="addU()">محفوظ کریں</button></div>
+<div class="card cud"><h3>لوگوں کا حساب</h3><div id="uSum"></div></div>
+<div class="card cud"><h3>تمام ادھار</h3><div id="uList"></div></div>
+</section>
+<section id="p6" class="hide">
+<div class="card call"><h3>نئی انوائس</h3><input id="vName" placeholder="کسٹمر کا نام"><input id="vPhone" type="tel" placeholder="فون نمبر (اختیاری)"><input id="vDate" type="date"><div id="vItems"></div><button class="btn b-copy" onclick="vAddRow()">+ آئٹم شامل کریں</button><input id="vPaid" type="number" placeholder="ادا شدہ رقم (اختیاری)" style="margin-top:8px"><div class="tot"><span>کل رقم</span><b id="vTot">0</b></div><button class="btn b-st" onclick="vSave()">انوائس محفوظ کریں</button></div>
+<div class="card call"><h3>انوائسز</h3><div id="vList"></div></div>
+</section>
+<section id="p7" class="hide">
+<div class="card cout"><h3>نیا ایکسپینس</h3><input id="xAmt" type="number" placeholder="رقم"><select id="xCat"></select><input id="xNew" placeholder="یا نئی کیٹیگری لکھیں"><input id="xNote" placeholder="تفصیل"><input id="xDate" type="date"><button class="btn b-out" onclick="xAdd()">ایکسپینس محفوظ کریں</button></div>
+<div class="card cout"><h3>کیٹیگری کے مطابق خرچہ</h3><input id="xMon" type="month" onchange="render()"><div id="xSum"></div></div>
+<div class="card cout"><h3>ایکسپینس لسٹ</h3><div id="xList"></div></div>
+</section>
+<section id="p4" class="hide">
+<div class="big"><div class="g1">کل آمدنی<b id="gIn"></b></div><div class="g2">کل خرچہ<b id="gOut"></b></div><div class="g3">بقایا رقم<b id="gBal"></b></div></div>
+<div class="card call"><h3>ادھار کا خلاصہ</h3><div id="gUd"></div></div>
+<div class="card call"><h3>ماہانہ حساب</h3><input id="mSel" type="month" onchange="render()"><div id="monSum"></div></div>
+<div class="card call"><h3>کل آمدنی کی تفصیل</h3><div id="allIn"></div></div>
+<div class="card call"><h3>کل خرچے کی تفصیل</h3><div id="allOut"></div></div>
+</section>
+<section id="p5" class="hide">
+<div class="card"><h3>اسٹیٹمنٹ نکالیں</h3><label>سے</label><input id="sFrom" type="date"><label>تک</label><input id="sTo" type="date"><button class="btn b-st" onclick="makeStatement()">اسٹیٹمنٹ دکھائیں</button></div>
+<div id="stView"></div>
+<div id="stActions" class="hide card"><div class="act-grid"><button class="btn b-pdf" onclick="savePdf()">📥 پی ڈی ایف</button><button class="btn b-share" onclick="shareWhatsApp()">💬 واٹس ایپ</button><button class="btn b-img" onclick="saveImage()">🖼️ تصویر</button><button class="btn b-in" onclick="doPrint()">🖨️ پرنٹ (PDF)</button></div><button class="btn b-copy" onclick="copyStatement()">📋 ٹیکسٹ کاپی کریں</button><small id="pdfMsg">اسٹیٹمنٹ تیار ہے۔</small></div>
+</section>
+</main>
+<div id="printArea"></div>
+<div id="toastBox" class="toast hide"></div>
+<div id="rsBox" class="modal-bg hide"><div class="modal-box rs" style="text-align:center;max-height:92vh;overflow:auto"><h3 id="rsTitle">فائل تیار ہے</h3><div class="act-grid"><button class="btn b-share" id="rsShare">📤 شیئر / واٹس ایپ</button><button class="btn b-pdf" id="rsDl">📥 ڈاؤن لوڈ</button></div><small>پرنٹ کے لیے: شیئر دبا کر Print / پرنٹ ایپ چنیں، یا ڈاؤن لوڈ کر کے PDF کھول کر پرنٹ کریں۔ سیو نہ ہو تو نیچے تصویر کو دیر تک دبا کر Download image چنیں۔</small><div id="rsPrev" style="margin-top:10px"></div><button class="btn b-copy" onclick="$('rsBox').classList.add('hide')">بند کریں</button></div></div>
+<div id="lockBox" class="lock hide"><h2>🔒 ایم ایم ڈیجی کھاتہ</h2><input id="lockIn" type="password" inputmode="numeric" placeholder="پن"><button class="btn b-in" style="width:220px" onclick="unlock()">کھولیں</button></div>
+<div id="setBox" class="modal-bg hide"><div class="modal-box" style="text-align:right;max-height:92vh;overflow:auto"><h3>⚙️ مزید آپشنز</h3>
+<input id="ownIn" placeholder="👤 آپ کا نام (اسٹیٹمنٹ/انوائس پر یوزر کے طور پر)" onchange="localStorage.setItem('mmdg_owner',this.value.trim())">
+<div class="item"><span>🌙 ڈارک موڈ</span><input type="checkbox" id="dkTg" style="width:auto" onchange="setDark(this.checked)"></div>
+<div class="item"><span>🔒 ایپ لاک (پن)</span><button class="edt" id="pinBtn" onclick="pinMenu()">سیٹ کریں</button></div>
+<div class="act-grid"><button class="btn b-st" onclick="openCalc()">🧮 کیلکولیٹر</button><button class="btn b-ud" onclick="openBin()">🗑️ ری سائیکل بن</button></div>
+<h3 style="font-size:18px;margin-top:14px">💾 بیک اپ</h3>
+<div class="act-grid"><button class="btn b-pdf" onclick="bkExport()">📤 فائل بیک اپ</button><button class="btn b-img" onclick="$('bkFile').click()">📥 مکمل ریسٹور</button></div>
+<div class="act-grid"><button class="btn b-share" onclick="$('bkFileM').click()">🔁 ملا کر ریسٹور</button></div><input type="file" id="bkFileM" class="hide" onchange="bkImportMerge(this)">
+<input type="file" id="bkFile" class="hide" onchange="bkImport(this)"><small id="bkMsg" style="display:block;margin-top:6px"></small><small style="display:block;color:#666">ہفتے میں ایک بار فائل بیک اپ لے کر واٹس ایپ یا فائلز میں محفوظ کر لیں۔<br>مکمل ریسٹور: موجودہ ڈیٹا مٹا کر بیک اپ والا ڈیٹا آتا ہے۔<br>ملا کر ریسٹور: صرف حذف شدہ اندراجات واپس آتے ہیں، باقی ڈیٹا وہیں رہتا ہے۔</small>
+<h3 style="font-size:18px;margin-top:14px">ℹ️ ہمارے بارے میں / رابطہ</h3>
+<div style="text-align:center;background:#F5F1E0;border-radius:12px;padding:12px;margin-bottom:8px;color:#013A2E"><b>ایم ایم ڈیجی کھاتہ</b><br><small>Powered &amp; Developed by</small><br><b style="font-family:Georgia,serif;font-size:19px">Muhammad Mubeen</b><br><small dir="ltr">+923026720607</small><br><small>ورژن v1.1</small></div>
+<div class="act-grid"><a class="btn b-in" style="text-align:center;text-decoration:none" href="#" onclick="callNow();return false">📞 کال کریں</a><a class="btn b-share" style="text-align:center;text-decoration:none" href="#" onclick="waNow();return false">💬 واٹس ایپ</a></div>
+<button class="btn b-copy" onclick="$('setBox').classList.add('hide')">بند کریں</button></div></div>
+<div id="khBox" class="modal-bg hide"><div class="modal-box" style="text-align:right;max-height:90vh;overflow:auto"><h3>میرے کھاتے</h3><div id="khList"></div><h3 style="font-size:18px">نیا کھاتہ</h3><input id="khN" placeholder="کسٹمر کا نام"><input id="khP" placeholder="فون نمبر (اختیاری)" type="tel"><button class="btn b-st" id="khBtn" onclick="addKh()">+ کھاتہ بنائیں</button><button class="btn b-copy" onclick="$('khBox').classList.add('hide')">بند کریں</button></div></div>
+<div id="confirmBox" class="modal-bg hide"><div class="modal-box"><div id="confirmTxt">حذف کریں؟</div><div class="modal-btns"><button id="confirmYes" style="background:#C0392B;color:#fff">جی ہاں</button><button id="confirmNo" style="background:#ddd">نہیں</button></div></div></div>
+<div id="editBox" class="modal-bg hide"><div class="modal-box" style="text-align:right"><h3 id="editTitle">ترمیم</h3><div id="editNameRow" class="hide"><input id="eName" placeholder="نام"></div><div id="editTypeRow" class="hide"><select id="eType"><option value="gave">میں نے دیا</option><option value="took">میں نے لیا</option><option value="back">واپسی ملی</option><option value="paid">میں نے واپس کیا</option></select></div><input id="eAmt" type="number" placeholder="رقم"><input id="eNote" placeholder="تفصیل"><input id="eDate" type="date"><div class="modal-btns"><button id="editSave" style="background:#1E8449;color:#fff">محفوظ کریں</button><button id="editCancel" style="background:#ddd">منسوخ</button></div></div></div>
+<script>
+// Tumhara purana wala JavaScript yahan same rahega - maine sirf design change kiya hai
+// getStore, save, addD, addU, render, stHTML, savePdf, saveImage, shareWhatsApp etc. wohi purana wala copy karo
+// Sirf stHTML me neeche wala naya design use karo:
+
+function getStore(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+function setStore(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var KH=getStore('mmdg_k');if(!KH.length){KH=[{id:'main',name:'میرا کھاتہ',phone:''}];setStore('mmdg_k',KH)}
+var ACT=localStorage.getItem('mmdg_a')||'main';if(!KH.some(function(k){return k.id==ACT}))ACT=KH[0].id;
+function dk(id){return id=='main'?'mmdg_d':'mmdg_d_'+id}
+function ik(id){return id=='main'?'mmdg_i':'mmdg_i_'+id}
+function uk(id){return id=='main'?'mmdg_u':'mmdg_u_'+id}
+function curK(){return KH.filter(function(k){return k.id==ACT})[0]||KH[0]}
+var D=getStore(dk(ACT)),U=getStore(uk(ACT)),I=getStore(ik(ACT)),STAMP='M.M102',lastFrom='',lastTo='',toastTimer=null,pendingConfirm=null,editingInfo=null;
+function save(){setStore(dk(ACT),D);setStore(uk(ACT),U);setStore(ik(ACT),I)}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmt(n){return Number(n).toLocaleString('en-PK',{maximumFractionDigits:2})}
+function fmtDate(d){if(!d)return'';var p=String(d).split('-');return p.length===3?p[2]+'-'+p[1]+'-'+p[0]:d}
+function dateSpan(d){return '<span dir="ltr" style="display:inline-block">'+esc(fmtDate(d))+'</span>'}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function showToast(m,e){var t=$('toastBox');t.textContent=m;t.className='toast'+(e?' err':'');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className='toast hide'},2800)}
+function askConfirm(m,cb){$('confirmTxt').textContent=m;pendingConfirm=cb;$('confirmBox').classList.remove('hide')}
+$('confirmYes').onclick=function(){$('confirmBox').classList.add('hide');if(pendingConfirm){var f=pendingConfirm;pendingConfirm=null;f()}};
+$('confirmNo').onclick=function(){$('confirmBox').classList.add('hide');pendingConfirm=null};
+function editD(id){var it=D.find(function(x){return x.id===id});if(!it)return;editingInfo={kind:'d',id:id};$('editTitle').textContent=it.type=='in'?'آمدنی میں ترمیم':'خرچہ میں ترمیم';$('editNameRow').classList.add('hide');$('editTypeRow').classList.add('hide');$('eAmt').value=it.amt;$('eNote').value=it.note||'';$('eDate').value=it.date||today();$('editBox').classList.remove('hide')}
+function editU(id){var it=U.find(function(x){return x.id===id});if(!it)return;editingInfo={kind:'u',id:id};$('editTitle').textContent='ادھار میں ترمیم';$('editNameRow').classList.remove('hide');$('editTypeRow').classList.remove('hide');$('eName').value=it.name||'';$('eType').value=it.type||'gave';$('eAmt').value=it.amt;$('eNote').value=it.note||'';$('eDate').value=it.date||today();$('editBox').classList.remove('hide')}
+$('editSave').onclick=function(){if(!editingInfo)return;var amt=parseFloat($('eAmt').value),note=$('eNote').value.trim(),dt=$('eDate').value||today();if(!amt||amt<=0){showToast('درست رقم لکھیں',true);return}if(editingInfo.kind==='d'){var d=D.find(function(x){return x.id===editingInfo.id});if(d){d.amt=amt;d.note=note;d.date=dt}}else{var nm=$('eName').value.trim();if(!nm){showToast('نام لکھیں',true);return}var u=U.find(function(x){return x.id===editingInfo.id});if(u){u.name=nm;u.type=$('eType').value;u.amt=amt;u.note=note;u.date=dt}}$('editBox').classList.add('hide');editingInfo=null;save();render();if(lastFrom)makeStatement();showToast('تبدیلی محفوظ ہو گئی')};
+$('editCancel').onclick=function(){$('editBox').classList.add('hide');editingInfo=null};
+function tab(n){for(var i=1;i<=5;i++){$('p'+i).classList.toggle('hide',i!=n);$('t'+i).classList.toggle('on',i==n)}render()}
+function addD(t){var p=t=='in'?'i':'o',a=parseFloat($(p+'Amt').value);if(!a||a<=0){showToast('درست رقم لکھیں',true);return}D.push({id:Date.now(),type:t,amt:a,note:$(p+'Note').value.trim(),date:$(p+'Date').value||today()});$(p+'Amt').value='';$(p+'Note').value='';save();render();showToast(t=='in'?'آمدنی محفوظ ہو گئی':'خرچہ محفوظ ہو گیا')}
+function addU(){var n=$('uName').value.trim(),a=parseFloat($('uAmt').value);if(!n){showToast('نام لکھیں',true);return}if(!a||a<=0){showToast('درست رقم لکھیں',true);return}U.push({id:Date.now(),name:n,type:$('uType').value,amt:a,note:$('uNote').value.trim(),date:$('uDate').value||today()});$('uAmt').value='';$('uNote').value='';save();render();showToast('ادھار محفوظ ہو گیا')}
+function delD(id){askConfirm('کیا آپ یہ اندراج حذف کرنا چاہتے ہیں؟',function(){D=D.filter(function(x){return x.id!==id});save();render();showToast('حذف ہو گیا')})}
+function delU(id){askConfirm('کیا آپ یہ اندراج حذف کرنا چاہتے ہیں؟',function(){U=U.filter(function(x){return x.id!==id});save();render();showToast('حذف ہو گیا')})}
+function total(l,t){var s=0;l.forEach(function(x){if(x.type==t)s+=x.amt});return s}
+function sortNew(l){return l.slice().sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id})}
+function listHTML(type,acts){var l=sortNew(D.filter(function(x){return x.type==type&&(!acts||mf(x))}));return l.map(function(x){return '<div class="item"><div><b>'+fmt(x.amt)+'</b><br><small>'+dateSpan(x.date)+' '+(x.cat?'['+esc(x.cat)+'] ':'')+esc(x.note)+'</small></div>'+(acts?'<div><button class="edt" onclick="editD('+x.id+')">✎</button><button class="del" onclick="delD('+x.id+')">✕</button></div>':'')+'</div>'}).join('')||'<small>ابھی کوئی اندراج نہیں</small>'}
+function line(l,v,c){return '<div class="tot"><span>'+esc(l)+'</span><b class="'+c+'">'+fmt(v)+'</b></div>'}
+var typeName={gave:'میں نے دیا',took:'میں نے لیا',back:'واپسی ملی',paid:'میں نے واپس کیا'};
+function render(){var t=today(),td=D.filter(function(x){return x.date==t});$('iToday').innerHTML=line('آج کی کل آمدنی',total(td,'in'),'in')+line('اب تک کی کل آمدنی',total(D,'in'),'in');$('iList').innerHTML=listHTML('in',true);$('oToday').innerHTML=line('آج کا کل خرچہ',total(td,'out'),'out')+line('اب تک کا کل خرچہ',total(D,'out'),'out');$('oList').innerHTML=listHTML('out',true);RM=[];var people={};U.forEach(function(x){if(!people[x.name])people[x.name]=0;if(x.type=='gave'||x.type=='paid')people[x.name]+=x.amt;else people[x.name]-=x.amt});var get=0,give=0,h=Object.keys(people).map(function(n){var b=people[n];if(b>0)get+=b;else give+=-b;RM.push([n,b]);return line(n+(b>=0?' سے لینا ہے':' کو دینا ہے'),Math.abs(b),b>=0?'in':'out')+(b>0?'<div style="text-align:left"><button class="edt" style="font-size:14px" onclick="remind('+(RM.length-1)+')">💬 واٹس ایپ ریمائنڈر</button></div>':'')}).join('');$('uSum').innerHTML=(h||'<small>ابھی کوئی ادھار نہیں</small>')+(h?'<hr>'+line('کل لینا ہے',get,'in')+line('کل دینا ہے',give,'out'):'');var ul=sortNew(U.filter(mf));$('uList').innerHTML=ul.map(function(x){return '<div class="item"><div><b>'+esc(x.name)+'</b> - '+typeName[x.type]+' '+fmt(x.amt)+'<br><small>'+dateSpan(x.date)+' '+esc(x.note)+'</small></div><div><button class="edt" onclick="editU('+x.id+')">✎</button><button class="del" onclick="delU('+x.id+')">✕</button></div></div>'}).join('')||'<small>ابھی کوئی اندراج نہیں</small>';var ti=total(D,'in'),to=total(D,'out');$('gIn').textContent=fmt(ti);$('gOut').textContent=fmt(to);$('gBal').textContent=fmt(ti-to);$('gUd').innerHTML=line('کل لینا ہے',get,'in')+line('کل دینا ہے',give,'out');var m=$('mSel').value||t.slice(0,7);if(!$('mSel').value)$('mSel').value=m;var md=D.filter(function(x){return x.date.slice(0,7)==m}),mi=total(md,'in'),mo=total(md,'out');$('monSum').innerHTML=line('اس ماہ کی آمدنی',mi,'in')+line('اس ماہ کا خرچہ',mo,'out')+line('اس ماہ کی بقایا رقم',mi-mo,mi-mo>=0?'bal-pos':'bal-neg');$('allIn').innerHTML=listHTML('in',false);$('allOut').innerHTML=listHTML('out',false)}
+function getPeriodData(f,t){var d=D.filter(function(x){return x.date>=f&&x.date<=t}).sort(function(a,b){return a.date.localeCompare(b.date)||a.id-b.id});var u=U.filter(function(x){return x.date>=f&&x.date<=t}).sort(function(a,b){return a.date.localeCompare(b.date)||a.id-b.id});return{d:d,u:u}}
+function stRows(f,t){var p=getPeriodData(f,t),m=function(l,ty){return l.filter(function(x){return x.type==ty}).map(function(x){return{d:x.date,m:x.note||'-',a:x.amt}})};return{i:m(p.d,'in'),o:m(p.d,'out'),u:p.u.map(function(x){return{d:x.date,m:x.name+' - '+typeName[x.type]+(x.note?' ('+x.note+')':''),a:x.amt}}),ti:total(p.d,'in'),to:total(p.d,'out')}}
+function secHTML(ti,col,bg,rows,tl,tv){var th='<th style="background:'+bg+';color:#333">';return '<div style="margin:12px 0;border:2px solid '+col+';border-radius:10px;overflow:hidden"><div style="background:'+col+';color:#fff;padding:9px 12px;font-weight:700;font-size:18px">'+ti+'</div><table class="st" style="margin:0"><tr>'+th+'تاریخ</th>'+th+'تفصیل</th>'+th+'رقم</th></tr>'+(rows.map(function(r){return '<tr><td>'+dateSpan(r.d)+'</td><td>'+esc(r.m)+'</td><td style="color:'+col+';font-weight:700">'+fmt(r.a)+'</td></tr>'}).join('')||'<tr><td colspan="3">کوئی اندراج نہیں</td></tr>')+'</table>'+(tl?'<div style="background:'+bg+';padding:9px 12px;display:flex;justify-content:space-between;font-weight:700"><span>'+tl+'</span><span style="color:'+col+'">'+fmt(tv)+'</span></div>':'')+'</div>'}
+function stHTML(f,t){var r=stRows(f,t),k=curK();
+var html='<div class="st-head"><div class="logo" style="position:absolute;left:12px;top:12px"><b>M.M</b><span>M.M DIGI KHATA</span></div><h2>ایم ایم ڈیجی کھاتہ</h2><p>اسٹیٹمنٹ</p>'+(OWN()?'<div style="font-size:18px;color:#bfe3ea">یوزر: '+esc(OWN())+'</div>':'')+'<div style="font-size:20px;color:#FFD97A">کسٹمر: '+esc(k.name)+(k.phone?' - <span dir="ltr">'+esc(k.phone)+'</span>':'')+'</div></div>';
+html+='<div style="padding:0 12px"><div class="st-date"><span>تاریخ: <span dir="ltr">'+esc(fmtDate(f))+'</span> تا <span dir="ltr">'+esc(fmtDate(t))+'</span></span></div>';
+html+='<div class="st-boxes"><div class="st-box a"><span>کل آمدنی</span><b style="color:#013A2E">'+fmt(r.ti)+'</b></div><div class="st-box k"><span>کل خرچہ</span><b style="color:#C0392B">'+fmt(r.to)+'</b></div><div class="st-box b"><span>بقایا رقم</span><b style="color:'+(r.ti-r.to<0?'#C0392B':'#2471A3')+'">'+fmt(r.ti-r.to)+'</b></div></div>';
+html+=secHTML('آمدنی کی تفصیل','#1E8449','#E1F3E6',r.i,'کل آمدنی',r.ti)+secHTML('خرچ کی تفصیل','#C0392B','#FAE3E1',r.o,'کل خرچہ',r.to);
+if(r.u.length)html+=secHTML('ادھار کی تفصیل','#D68910','#FFF1DC',r.u,'','');
+html+='<div style="text-align:center"><div class="stamp2">['+STAMP+']</div></div></div><div class="st-foot">ایم ایم ڈیجی کھاتہ — درست حساب، آسان زندگی</div>';return html}
+function makeStatement(){var f=$('sFrom').value,t=$('sTo').value;if(!f||!t){showToast('شروع اور آخری تاریخ چنیں',true);return}if(f>t){showToast('شروع کی تاریخ آخری سے پہلے ہونی چاہیے',true);return}lastFrom=f;lastTo=t;var html=stHTML(f,t);$('stView').innerHTML='<div id="stPaper" class="pdf-page">'+html+'</div>';$('printArea').innerHTML=html;$('stActions').classList.remove('hide');$('pdfMsg').textContent='اسٹیٹمنٹ تیار ہے۔';$('stView').scrollIntoView({behavior:'smooth'})}
+var CF="'Noto Naskh Arabic','Droid Arabic Naskh',Tahoma,sans-serif",CW=1240,CH=1754,CR=1168,CL=72;
+function drawPages(f,t){var r=stRows(f,t),k=curK(),pg=[],c,x,y;
+function np(){c=document.createElement('canvas');c.width=CW;c.height=CH;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,CW,CH);x.direction='rtl';pg.push(c);y=60}
+function T(q,px,py,col,sz,al,mw){x.font='bold '+sz+'px '+CF;x.fillStyle=col;x.textAlign=al||'right';x.textBaseline='middle';if(mw)x.fillText(q,px,py,mw);else x.fillText(q,px,py)}
+function RR(px,py,w,h,col){x.fillStyle=col;if(x.roundRect){x.beginPath();x.roundRect(px,py,w,h,14);x.fill()}else x.fillRect(px,py,w,h)}
+function tb(ti,col,lt,rows,tl,tv){function hd(){x.fillStyle=lt;x.fillRect(CL,y,CR-CL,52);T('تاریخ',CR-16,y+26,'#333',28);T('رقم',CR-330,y+26,'#333',28);T('تفصیل',CR-520,y+26,'#333',28);y+=52}
+if(y+260>CH-80)np();RR(CL,y,CR-CL,70,col);T(ti,CR-20,y+35,'#fff',36);y+=70;hd();
+if(!rows.length){T('کوئی اندراج نہیں',CR-16,y+30,'#777',28);y+=60}
+rows.forEach(function(e){if(y+130>CH-80){np();hd()}x.fillStyle='#ddd';x.fillRect(CL,y+58,CR-CL,2);T(fmtDate(e.d),CR-16,y+30,'#222',30);T(fmt(e.a),CR-330,y+30,col,30);T(e.m,CR-520,y+30,'#222',30,'right',CR-CL-540);y+=60});
+if(tl){if(y+100>CH-80)np();x.fillStyle=lt;x.fillRect(CL,y,CR-CL,64);T(tl,CR-16,y+32,'#222',32);T(fmt(tv),CR-330,y+32,col,32);y+=64}y+=30}
+np();RR(CL,y,CR-CL,170,'#114e5c');T('ایم ایم ڈیجی کھاتہ - اسٹیٹمنٹ',CW/2,y+42,'#fff',44,'center');var cu='کسٹمر: '+k.name+(k.phone?' - '+k.phone:'');if(OWN()){T('یوزر: '+OWN(),CR-24,y+92,'#fff',30,'right',520);T(cu,CL+24,y+92,'#fff',30,'left',560)}else T(cu,CW/2,y+92,'#fff',32,'center');T('تاریخ: '+fmtDate(f)+' تا '+fmtDate(t),CW/2,y+138,'#bfe3ea',26,'center');y+=195;
+var bw=(CR-CL-40)/3,bl=r.ti-r.to;
+[['کل آمدنی',fmt(r.ti),'#228b4a'],['کل خرچہ',fmt(r.to),'#c0392b'],['بقایا رقم',(bl<0?'-':'')+fmt(Math.abs(bl)),'#1c5ea8']].forEach(function(b,i){var bx=CR-(i+1)*bw-i*20;RR(bx,y,bw,112,b[2]);T(b[0],bx+bw/2,y+32,'#fff',28,'center');T(b[1],bx+bw/2,y+78,'#fff',44,'center')});y+=140;
+tb('آمدنی کی تفصیل','#228b4a','#e1f3e6',r.i,'کل آمدنی',r.ti);
+tb('خرچ کی تفصیل','#c0392b','#fae3e1',r.o,'کل خرچہ',r.to);
+if(r.u.length)tb('ادھار کی تفصیل','#d68910','#fff1dc',r.u,'',0);
+T('['+STAMP+']',CW/2,y+10,'#777',24,'center');
+pg.forEach(function(p,i){x=p.getContext('2d');x.direction='rtl';if(pg.length>1)T((i+1)+' / '+pg.length,CW/2,CH-40,'#777',24,'center')});
+return pg}
+function jb(c){return new Promise(function(r){c.toBlob(r,'image/jpeg',.92)})}
+function jbytes(c){return jb(c).then(function(b){return b.arrayBuffer()}).then(function(a){return new Uint8Array(a)})}
+function makePDF(js){var enc=new TextEncoder(),out=[],offs=[],len=0;
+function add(v){if(typeof v=='string')v=enc.encode(v);out.push(v);len+=v.length}
+function obj(id,fn){offs[id]=len;add(id+' 0 obj\n');fn();add('\nendobj\n')}
+var n=js.length,N=2+3*n;add('%PDF-1.4\n');
+obj(1,function(){add('<< /Type /Catalog /Pages 2 0 R >>')});
+obj(2,function(){add('<< /Type /Pages /Count '+n+' /Kids ['+js.map(function(_,i){return (5+3*i)+' 0 R'}).join(' ')+'] >>')});
+js.forEach(function(d,i){var im=3+3*i,ct=4+3*i,pa=5+3*i,cs='q 595 0 0 842 0 0 cm /Im0 Do Q';
+obj(im,function(){add('<< /Type /XObject /Subtype /Image /Width '+CW+' /Height '+CH+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+d.length+' >>\nstream\n');add(d);add('\nendstream')});
+obj(ct,function(){add('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream')});
+obj(pa,function(){add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+ct+' 0 R >>')})});
+var xs=len,xr='xref\n0 '+(N+1)+'\n0000000000 65535 f \n';
+for(var i=1;i<=N;i++)xr+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+add(xr+'trailer\n<< /Size '+(N+1)+' /Root 1 0 R >>\nstartxref\n'+xs+'\n%%EOF');
+return new Blob(out,{type:'application/pdf'})}
+function errMsg(e){return (e&&(e.name?e.name+': ':'')+(e.message||''))||'نامعلوم خرابی'}
+function showResult(files,pages,title){var rs=$('rsBox');$('rsTitle').textContent=title;
+$('rsPrev').innerHTML='';pages.forEach(function(c){var im=new Image();im.src=c.toDataURL('image/jpeg',.8);$('rsPrev').appendChild(im)});
+$('rsShare').onclick=function(){try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:files})))navigator.share({files:files}).catch(function(e){if(e&&e.name!='AbortError')showToast('شیئر نہیں ہوا: '+errMsg(e),true)});else showToast('اس فون پر شیئر دستیاب نہیں، ڈاؤن لوڈ دبائیں',true)}catch(e){showToast('شیئر خرابی: '+errMsg(e),true)}};
+$('rsDl').onclick=function(){files.forEach(function(f,i){setTimeout(function(){try{var u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();showToast('ڈاؤن لوڈ شروع ہو گیا')}catch(e){showToast('ڈاؤن لوڈ خرابی: '+errMsg(e),true)}},i*600)})};
+rs.classList.remove('hide')}
+function savePdf(){if(!lastFrom){showToast('پہلے اسٹیٹمنٹ بنائیں',true);return}
+var nm='MMDigi-'+lastFrom+'-to-'+lastTo,pg;showToast('پی ڈی ایف بن رہی ہے...');
+try{pg=drawPages(lastFrom,lastTo)}catch(e){showToast('خرابی: '+errMsg(e),true);return}
+Promise.all(pg.map(jbytes)).then(function(js){var f=new File([makePDF(js)],nm+'.pdf',{type:'application/pdf'});showResult([f],pg,'پی ڈی ایف تیار ہے')}).catch(function(e){showToast('خرابی: '+errMsg(e),true)})}
+function saveImage(){if(!lastFrom){showToast('پہلے اسٹیٹمنٹ بنائیں',true);return}
+var nm='MMDigi-'+lastFrom+'-to-'+lastTo,pg;
+try{pg=drawPages(lastFrom,lastTo)}catch(e){showToast('خرابی: '+errMsg(e),true);return}
+Promise.all(pg.map(jb)).then(function(bs){showResult(bs.map(function(b,i){return new File([b],nm+(bs.length>1?'-'+(i+1):'')+'.jpg',{type:'image/jpeg'})}),pg,'تصویر تیار ہے')}).catch(function(e){showToast('خرابی: '+errMsg(e),true)})}
+/* ---- کھاتے ---- */
+function updateBar(){$('khName').textContent=curK().name}
+function khList(){$('khList').innerHTML=KH.map(function(k){var d=k.id==ACT?D:getStore(dk(k.id)),b=total(d,'in')-total(d,'out');return '<div class="item"><div style="flex:1" onclick="switchK(\''+k.id+'\')"><b>'+(k.id==ACT?'✔ ':'')+esc(k.name)+'</b><br><small>'+esc(k.phone)+'</small></div><b class="'+(b<0?'out':'in')+'" onclick="switchK(\''+k.id+'\')">'+(b<0?'-':'')+fmt(Math.abs(b))+'</b><button class="del" onclick="delKh(\''+k.id+'\')">✕</button></div>'}).join('')}
+function openKh(){khList();$('khBox').classList.remove('hide')}
+function loadK(id){ACT=id;localStorage.setItem('mmdg_a',id);D=getStore(dk(id));U=getStore(uk(id));I=getStore(ik(id));lastFrom='';lastTo='';$('stView').innerHTML='';$('printArea').innerHTML='';$('stActions').classList.add('hide');$('khBox').classList.add('hide');updateBar();render()}
+function switchK(id){save();loadK(id)}
+function addKh(){var n=$('khN').value.trim();if(!n){showToast('نام لکھیں',true);return}var id=String(Date.now());KH.push({id:id,name:n,phone:$('khP').value.trim()});setStore('mmdg_k',KH);$('khN').value='';$('khP').value='';switchK(id);showToast('نیا کھاتہ بن گیا')}
+function delKh(id){if(KH.length<2){showToast('کم از کم ایک کھاتہ ضروری ہے',true);return}askConfirm('یہ کھاتہ اور اس کا سارا ڈیٹا حذف کریں؟',function(){try{localStorage.removeItem(dk(id));localStorage.removeItem(uk(id));localStorage.removeItem(ik(id))}catch(e){}KH=KH.filter(function(k){return k.id!=id});setStore('mmdg_k',KH);if(ACT==id)loadK(KH[0].id);openKh();showToast('کھاتہ حذف ہو گیا')})}
+function buildShareText(f,t){var p=getPeriodData(f,t),d=p.d,ti=total(d,'in'),to=total(d,'out');var lines=['📒 *ایم ایم ڈیجی کھاتہ - اسٹیٹمنٹ*','🧑‍💼 یوزر: '+(OWN()||'-'),'👤 کسٹمر: '+curK().name,'📅 تاریخ: '+fmtDate(f)+' تا '+fmtDate(t),'----------------','✅ کل آمدنی: '+fmt(ti),'🔻 کل خرچہ: '+fmt(to),'💰 بقایا رقم: '+fmt(ti-to)];if(d.length>0){lines.push('','*آمدنی و خرچہ کی تفصیل:*');d.forEach(function(x){lines.push('• '+fmtDate(x.date)+' | '+(x.type=='in'?'آمدنی':'خرچہ')+': '+fmt(x.amt)+(x.note?' ('+x.note+')':''))})}lines.push('','['+STAMP+']');return lines.join('\n')}
+function shareWhatsApp(){if(!lastFrom){showToast('پہلے اسٹیٹمنٹ بنائیں',true);return}var text=buildShareText(lastFrom,lastTo);if(navigator.share){navigator.share({title:'ایم ایم ڈیجی کھاتہ',text:text}).catch(function(){window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')})}else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}}
+function copyStatement(){if(!lastFrom){showToast('پہلے اسٹیٹمنٹ بنائیں',true);return}var text=buildShareText(lastFrom,lastTo);if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){showToast('کاپی ہو گئی')})}}
+function printPages(pg){var nm='MMDigi-print-'+Date.now();showToast('پی ڈی ایف بن رہی ہے...');Promise.all(pg.map(jbytes)).then(function(js){showResult([new File([makePDF(js)],nm+'.pdf',{type:'application/pdf'})],pg,'پرنٹ کے لیے PDF تیار ہے')}).catch(function(e){showToast('خرابی: '+errMsg(e),true)})}
+function doPrint(){if(!lastFrom){showToast('پہلے اسٹیٹمنٹ بنائیں',true);return}try{printPages(drawPages(lastFrom,lastTo))}catch(e){showToast('خرابی: '+errMsg(e),true)}}
+$('iDate').value=today();$('oDate').value=today();$('uDate').value=today();$('sFrom').value=today().slice(0,8)+'01';
+/* ===== مزید فیچرز ===== */
+var SQ='',RM=[],EDK=null;
+function mf(x){if(!SQ)return true;return ((x.note||'')+' '+(x.name||'')+' '+x.amt+' '+fmtDate(x.date)+' '+(typeName[x.type]||'')).toLowerCase().indexOf(SQ)>-1}
+function tab(n){for(var i=1;i<=5;i++){$('p'+i).classList.toggle('hide',i!=n);$('t'+i).classList.toggle('on',i==n)}$('sqWrap').classList.toggle('hide',n>3);render()}
+function dlg(h){var m=document.createElement('div');m.className='modal-bg';m.style.zIndex=10001;m.innerHTML='<div class="modal-box" style="text-align:right;max-height:90vh;overflow:auto">'+h+'</div>';document.body.appendChild(m);m.onclick=function(e){if(e.target==m)m.remove()};return m}
+function remind(i){var r=RM[i];if(!r)return;var t='السلام علیکم '+r[0]+'!\nایم ایم ڈیجی کھاتہ کے مطابق آپ کی طرف '+fmt(r[1])+' روپے باقی ہیں۔ براہِ کرم ادا کر دیں۔ شکریہ';window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+/* کھاتے: نام/فون بدلنا */
+function editKh(id){var k=KH.filter(function(x){return x.id==id})[0];if(!k)return;EDK=id;$('khN').value=k.name;$('khP').value=k.phone||'';$('khBtn').textContent='✔ تبدیلی محفوظ کریں';$('khN').focus()}
+function khList(){var all=0,h=KH.map(function(k){var d=k.id==ACT?D:getStore(dk(k.id)),b=total(d,'in')-total(d,'out');all+=b;return '<div class="item"><div style="flex:1" onclick="switchK(\''+k.id+'\')"><b>'+(k.id==ACT?'✔ ':'')+esc(k.name)+'</b><br><small>'+esc(k.phone)+'</small></div><b class="'+(b<0?'out':'in')+'" onclick="switchK(\''+k.id+'\')">'+(b<0?'-':'')+fmt(Math.abs(b))+'</b><button class="edt" onclick="editKh(\''+k.id+'\')">✎</button><button class="del" onclick="delKh(\''+k.id+'\')">✕</button></div>'}).join('');$('khList').innerHTML=h+'<div class="tot"><span>تمام کھاتوں کا کل بقایا</span><b class="'+(all<0?'out':'in')+'">'+(all<0?'-':'')+fmt(Math.abs(all))+'</b></div>'}
+function openKh(){EDK=null;$('khN').value='';$('khP').value='';$('khBtn').textContent='+ کھاتہ بنائیں';khList();$('khBox').classList.remove('hide')}
+function addKh(){var n=$('khN').value.trim();if(!n){showToast('نام لکھیں',true);return}
+if(EDK){var k=KH.filter(function(x){return x.id==EDK})[0];if(k){k.name=n;k.phone=$('khP').value.trim()}EDK=null;setStore('mmdg_k',KH);$('khN').value='';$('khP').value='';$('khBtn').textContent='+ کھاتہ بنائیں';updateBar();khList();if(lastFrom)makeStatement();showToast('کھاتے کی معلومات بدل گئیں');return}
+var id=String(Date.now());KH.push({id:id,name:n,phone:$('khP').value.trim()});setStore('mmdg_k',KH);$('khN').value='';$('khP').value='';switchK(id);showToast('نیا کھاتہ بن گیا')}
+/* ری سائیکل بن */
+function binAdd(t,it){var b=getStore('mmdg_bin');b.push({k:ACT,t:t,it:it,w:Date.now()});setStore('mmdg_bin',b)}
+function delD(id){askConfirm('یہ اندراج حذف کریں؟ (ری سائیکل بن میں چلا جائے گا)',function(){var it=D.find(function(x){return x.id===id});if(it)binAdd('d',it);D=D.filter(function(x){return x.id!==id});save();render();showToast('بن میں منتقل ہو گیا')})}
+function delU(id){askConfirm('یہ اندراج حذف کریں؟ (ری سائیکل بن میں چلا جائے گا)',function(){var it=U.find(function(x){return x.id===id});if(it)binAdd('u',it);U=U.filter(function(x){return x.id!==id});save();render();showToast('بن میں منتقل ہو گیا')})}
+function openBin(){setStore('mmdg_bin',getStore('mmdg_bin').filter(function(x){return Date.now()-x.w<2592e6}));
+var m=dlg('<h3>🗑️ ری سائیکل بن</h3><small>30 دن بعد خود صاف ہو جاتا ہے</small><div id="binL"></div><button class="btn b-out" id="binE">بن خالی کریں</button><button class="btn b-copy" id="binX">بند کریں</button>');
+function draw(){m.querySelector('#binL').innerHTML=getStore('mmdg_bin').map(function(x,i){var k=KH.filter(function(q){return q.id==x.k})[0],it=x.it;return '<div class="item"><div><b>'+fmt(it.amt)+'</b> '+(x.t=='u'?esc(it.name)+' - '+typeName[it.type]:(it.type=='in'?'آمدنی':'خرچہ'))+'<br><small>'+esc(k?k.name:'')+' • '+dateSpan(it.date)+' '+esc(it.note)+'</small></div><div><button class="edt" data-r="'+i+'">↩</button><button class="del" data-x="'+i+'">✕</button></div></div>'}).join('')||'<small>بن خالی ہے</small>'}
+draw();m.querySelector('#binX').onclick=function(){m.remove()};
+m.querySelector('#binE').onclick=function(){setStore('mmdg_bin',[]);draw()};
+m.querySelector('#binL').onclick=function(e){var r=e.target.dataset.r,x=e.target.dataset.x,b=getStore('mmdg_bin');
+if(r!=null){var o=b.splice(+r,1)[0];setStore('mmdg_bin',b);var kid=KH.some(function(q){return q.id==o.k})?o.k:ACT;
+if(kid==ACT){(o.t=='d'?D:U).push(o.it);save();render()}else{var kk=o.t=='d'?dk(kid):uk(kid),l=getStore(kk);l.push(o.it);setStore(kk,l)}showToast('واپس آ گیا');draw()}
+else if(x!=null){b.splice(+x,1);setStore('mmdg_bin',b);draw()}}}
+/* کیلکولیٹر */
+function openCalc(){var m=dlg('<h3>🧮 کیلکولیٹر</h3><input id="cIn" dir="ltr" readonly style="text-align:left;font-size:24px"><div class="act-grid" style="grid-template-columns:repeat(4,1fr)" id="cK"></div><button class="btn b-copy" id="cX">بند کریں</button>');
+var h='';['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+','(',')','⌫','='].forEach(function(k){h+='<button class="btn b-st" style="margin:0" data-k="'+k+'">'+k+'</button>'});
+m.querySelector('#cK').innerHTML=h;m.querySelector('#cX').onclick=function(){m.remove()};var inp=m.querySelector('#cIn');
+m.querySelector('#cK').onclick=function(e){var k=e.target.dataset.k;if(!k)return;if(k=='C')inp.value='';else if(k=='⌫')inp.value=inp.value.slice(0,-1);else if(k=='='){try{if(/^[0-9+\-*\/.() ]+$/.test(inp.value))inp.value=String(Function('return ('+inp.value+')')())}catch(x){inp.value='خرابی'}}else inp.value+=k}}
+/* ڈارک موڈ */
+function setDark(on){document.body.classList.toggle('dark',on);localStorage.setItem('mmdg_dark',on?'1':'0')}
+/* پن لاک */
+function hp(p){var q='mm102:'+p;if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(q)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')});var h=5381;for(var i=0;i<q.length;i++)h=((h<<5)+h+q.charCodeAt(i))|0;return Promise.resolve('x'+h)}
+function unlock(){hp($('lockIn').value).then(function(h){if(h==localStorage.getItem('mmdg_pin')){$('lockBox').classList.add('hide');$('lockIn').value=''}else{showToast('غلط پن',true);$('lockIn').value=''}})}
+function lockNow(){if(localStorage.getItem('mmdg_pin')){$('lockIn').value='';$('lockBox').classList.remove('hide')}}
+function pinMenu(){var has=!!localStorage.getItem('mmdg_pin');
+var m=dlg('<h3>🔒 ایپ لاک</h3>'+(has?'<input id="pOld" type="password" inputmode="numeric" placeholder="موجودہ پن">':'')+'<input id="pNew" type="password" inputmode="numeric" placeholder="'+(has?'نیا پن (خالی چھوڑیں = لاک ہٹائیں)':'نیا پن (4 سے 8 ہندسے)')+'"><button class="btn b-st" id="pOk">محفوظ کریں</button><button class="btn b-copy" id="pNo">منسوخ</button>');
+m.querySelector('#pNo').onclick=function(){m.remove()};
+m.querySelector('#pOk').onclick=function(){var nw=m.querySelector('#pNew').value.trim();
+function go(){if(!nw){localStorage.removeItem('mmdg_pin');m.remove();pinLbl();showToast('ایپ لاک ہٹ گیا');return}
+if(!/^\d{4,8}$/.test(nw)){showToast('پن 4 سے 8 ہندسوں کا ہو',true);return}
+hp(nw).then(function(h){localStorage.setItem('mmdg_pin',h);m.remove();pinLbl();showToast('ایپ لاک لگ گیا')})}
+if(has)hp(m.querySelector('#pOld').value).then(function(h){if(h==localStorage.getItem('mmdg_pin'))go();else showToast('موجودہ پن غلط ہے',true)});else go()}}
+function pinLbl(){$('pinBtn').textContent=localStorage.getItem('mmdg_pin')?'تبدیل / ہٹائیں':'سیٹ کریں'}
+var hiddenAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>60000)lockNow()});
+/* بیک اپ / ریسٹور */
+function mkBackup(){var data={};KH.forEach(function(k){data[k.id]={d:k.id==ACT?D:getStore(dk(k.id)),u:k.id==ACT?U:getStore(uk(k.id)),i:k.id==ACT?I:getStore(ik(k.id))}});return{app:'mmdg',v:2,when:new Date().toISOString(),KH:KH,act:ACT,data:data,bin:getStore('mmdg_bin')}}
+function applyBackup(p){if(!p||p.app!='mmdg'||!Array.isArray(p.KH)||!p.KH.length||!p.data)throw new Error('غلط بیک اپ فائل');
+KH.forEach(function(k){localStorage.removeItem(dk(k.id));localStorage.removeItem(uk(k.id));localStorage.removeItem(ik(k.id))});KH=p.KH;setStore('mmdg_k',KH);
+KH.forEach(function(k){var x=p.data[k.id]||{};setStore(dk(k.id),x.d||[]);setStore(uk(k.id),x.u||[]);setStore(ik(k.id),x.i||[])});setStore('mmdg_bin',p.bin||[]);
+loadK(KH.some(function(k){return k.id==p.act})?p.act:KH[0].id)}
+function outFile(f){var dl=function(){var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();showToast('بیک اپ فائل سیو ہو گئی')};
+if(window.showSaveFilePicker&&!/Android|iPhone|iPad/i.test(navigator.userAgent)){window.showSaveFilePicker({suggestedName:f.name,types:[{description:'Backup',accept:{'application/json':['.json']}}]}).then(function(h){return h.createWritable().then(function(w){return w.write(f).then(function(){return w.close()})})}).then(function(){showToast('بیک اپ فائل سیو ہو گئی')}).catch(function(e){if(e&&e.name!='AbortError')dl()});return}
+try{var g=f;try{g=new File([f],f.name.replace(/\.json$/i,'.txt'),{type:'text/plain'})}catch(e){}if(navigator.canShare&&navigator.canShare({files:[g]})){navigator.share({files:[g],title:g.name}).then(function(){showToast('بیک اپ شیئر ہو گیا')}).catch(function(e){if(e&&e.name!='AbortError')dl()});return}}catch(e){}dl()}
+function bkMsg(){var l=localStorage.getItem('mmdg_bklast');$('bkMsg').textContent=l?'آخری فائل بیک اپ: '+new Date(+l).toLocaleString('en-GB'):'ابھی تک فائل بیک اپ نہیں لیا'}
+function bkMerge(p){if(!p||p.app!='mmdg'||!Array.isArray(p.KH)||!p.data)throw new Error('غلط بیک اپ فائل');save();var cnt=0,ids=function(a){var o={};a.forEach(function(x){if(x)o[x.id]=1});return o};p.KH.forEach(function(pk){if(!KH.some(function(k){return k.id==pk.id}))KH.push(pk);var x=p.data[pk.id]||{};[['d',dk],['u',uk],['i',ik]].forEach(function(t){var key=t[1](pk.id),cur=getStore(key),have=ids(cur),add=(x[t[0]]||[]).filter(function(e){return e&&!have[e.id]});if(add.length){setStore(key,cur.concat(add));cnt+=add.length;var ai=ids(add);setStore('mmdg_bin',getStore('mmdg_bin').filter(function(b){return !(b.k==pk.id&&b.t==t[0]&&b.it&&ai[b.it.id])}))}})});setStore('mmdg_k',KH);loadK(KH.some(function(k){return k.id==ACT})?ACT:KH[0].id);return cnt}
+function bkImportMerge(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var p;try{p=JSON.parse(r.result)}catch(e){showToast('فائل پڑھی نہیں گئی',true);return}
+askConfirm('ملا کر ریسٹور: صرف وہ اندراجات واپس آئیں گے جو اب ایپ میں نہیں ہیں۔ موجودہ ڈیٹا نہیں بدلے گا۔ جاری رکھیں؟',function(){try{var n=bkMerge(p);$('setBox').classList.add('hide');showToast(n?(n+' اندراجات واپس آ گئے'):'کوئی اندراج گم نہیں تھا')}catch(e){showToast(e.message,true)}})};r.readAsText(f);inp.value=''}
+function bkExport(){save();localStorage.setItem('mmdg_bklast',Date.now());bkMsg();outFile(new File([JSON.stringify(mkBackup())],'MMDigi-backup-'+today()+'.json',{type:'application/json'}))}
+function bkImport(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var p;try{p=JSON.parse(r.result)}catch(e){showToast('فائل پڑھی نہیں گئی',true);return}
+askConfirm('ریسٹور سے موجودہ تمام ڈیٹا بدل جائے گا۔ جاری رکھیں؟',function(){try{applyBackup(p);$('setBox').classList.add('hide');showToast('ریسٹور ہو گیا')}catch(e){showToast(e.message,true)}})};r.readAsText(f);inp.value=''}
+function openSet(){$('ownIn').value=OWN();$('dkTg').checked=document.body.classList.contains('dark');pinLbl();bkMsg();$('setBox').classList.remove('hide')}
+if(localStorage.getItem('mmdg_dark')=='1')document.body.classList.add('dark');
+if(localStorage.getItem('mmdg_pin'))$('lockBox').classList.remove('hide');
+$('lockIn').addEventListener('keydown',function(e){if(e.key=='Enter')unlock()});
+
+/* ===== انوائسز ===== */
+function pad3(n){return ('000'+n).slice(-3)}
+function ivTot(v){var t=0;v.items.forEach(function(i){t+=i.q*i.r});return t}
+function vRows(){return $('vItems').querySelectorAll('.vr')}
+function vAddRow(){var d=document.createElement('div');d.className='vr';d.innerHTML='<input class="vn" placeholder="آئٹم" style="flex:2"><input class="vq" type="number" placeholder="تعداد" value="1" style="flex:1"><input class="vp" type="number" placeholder="ریٹ" style="flex:1">';d.oninput=vCalc;$('vItems').appendChild(d)}
+function vCalc(){var t=0;vRows().forEach(function(r){t+=(+r.querySelector('.vq').value||0)*(+r.querySelector('.vp').value||0)});$('vTot').textContent=fmt(t)}
+function ivPay(v,amt){v.paid+=amt;D.push({id:Date.now()+1,type:'in',amt:amt,note:'انوائس INV-'+pad3(v.no)+' - '+v.name,date:today()})}
+function vSave(){var nm=$('vName').value.trim();if(!nm){showToast('کسٹمر کا نام لکھیں',true);return}
+var items=[];vRows().forEach(function(r){var n=r.querySelector('.vn').value.trim(),q=+r.querySelector('.vq').value,p=+r.querySelector('.vp').value;if(n&&q>0&&p>=0)items.push({n:n,q:q,r:p})});
+if(!items.length){showToast('کم از کم ایک آئٹم (نام، تعداد، ریٹ) لکھیں',true);return}
+var v={id:Date.now(),no:I.reduce(function(m,x){return Math.max(m,x.no)},0)+1,name:nm,phone:$('vPhone').value.trim(),date:$('vDate').value||today(),items:items,paid:0},paid=+$('vPaid').value||0,tt=ivTot(v);
+I.push(v);if(paid>tt)paid=tt;if(paid>0)ivPay(v,paid);save();
+$('vName').value='';$('vPhone').value='';$('vPaid').value='';$('vItems').innerHTML='';vAddRow();vCalc();render();showToast('انوائس محفوظ ہو گئی')}
+function ivById(id){return I.filter(function(x){return x.id==id})[0]}
+function vRender(){var l=I.slice().sort(function(a,b){return b.no-a.no});
+$('vList').innerHTML=l.map(function(v){var t=ivTot(v),due=t-v.paid;return '<div class="item" style="flex-wrap:wrap"><div style="flex:1"><b>INV-'+pad3(v.no)+'</b> • '+esc(v.name)+'<br><small>'+dateSpan(v.date)+'</small> <b>'+fmt(t)+'</b> <small class="'+(due>0?'out':'in')+'">'+(due>0?'باقی '+fmt(due):'ادا شدہ ✔')+'</small></div><div><button class="edt" title="PDF" onclick="vFile('+v.id+',\'pdf\')">📄</button><button class="edt" onclick="vFile('+v.id+',\'jpg\')">🖼️</button><button class="edt" onclick="vWa('+v.id+')">💬</button>'+(due>0?'<button class="edt" onclick="vPay('+v.id+')">💰</button>':'')+'<button class="del" onclick="vDel('+v.id+')">✕</button></div></div>'}).join('')||'<small>ابھی کوئی انوائس نہیں</small>'}
+function vDel(id){askConfirm('یہ انوائس حذف کریں؟',function(){I=I.filter(function(x){return x.id!=id});save();render();showToast('انوائس حذف ہو گئی')})}
+function vPay(id){var v=ivById(id);if(!v)return;var due=ivTot(v)-v.paid;var m=dlg('<h3>💰 ادائیگی وصول کریں</h3><small>باقی: '+fmt(due)+'</small><input id="vpA" type="number" placeholder="رقم" value="'+due+'"><button class="btn b-in" id="vpOk">محفوظ کریں</button><button class="btn b-copy" id="vpNo">منسوخ</button>');
+m.querySelector('#vpNo').onclick=function(){m.remove()};m.querySelector('#vpOk').onclick=function(){var a=+m.querySelector('#vpA').value;if(!(a>0)||a>due){showToast('درست رقم لکھیں',true);return}ivPay(v,a);save();m.remove();render();showToast('ادائیگی درج ہو گئی (آمدنی میں بھی شامل)')}}
+function vWa(id){var v=ivById(id);if(!v)return;var t=ivTot(v),L=['🧾 *انوائس INV-'+pad3(v.no)+'*','ایم ایم ڈیجی کھاتہ'+(OWN()?' - '+OWN():''),'👤 کسٹمر: '+v.name,'📅 '+fmtDate(v.date),'-----------------'];
+v.items.forEach(function(i){L.push(i.n+': '+i.q+' × '+fmt(i.r)+' = '+fmt(i.q*i.r))});L.push('-----------------','کل رقم: '+fmt(t),'ادا شدہ: '+fmt(v.paid),'باقی: '+fmt(t-v.paid));
+var ph=(v.phone||'').replace(/\D/g,'');if(ph.charAt(0)=='0')ph='92'+ph.slice(1);window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(L.join('\n')),'_blank')}
+function drawInvoice(v){var pg=[],c,x,y,tt=ivTot(v),due=tt-v.paid;
+function np(){c=document.createElement('canvas');c.width=CW;c.height=CH;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,CW,CH);x.direction='rtl';pg.push(c);y=60}
+function T(q,px,py,col,sz,al,mw){x.font='bold '+sz+'px '+CF;x.fillStyle=col;x.textAlign=al||'right';x.textBaseline='middle';if(mw)x.fillText(q,px,py,mw);else x.fillText(q,px,py)}
+function RR(px,py,w,h,col){x.fillStyle=col;if(x.roundRect){x.beginPath();x.roundRect(px,py,w,h,14);x.fill()}else x.fillRect(px,py,w,h)}
+function hd(){x.fillStyle='#e1f3e6';x.fillRect(CL,y,CR-CL,52);T('#',CR-16,y+26,'#333',28);T('آئٹم',CR-80,y+26,'#333',28);T('تعداد',540,y+26,'#333',28,'center');T('ریٹ',390,y+26,'#333',28,'center');T('رقم',200,y+26,'#333',28,'center');y+=52}
+np();RR(CL,y,CR-CL,150,'#114e5c');T('انوائس',CW/2,y+55,'#fff',54,'center');T('ایم ایم ڈیجی کھاتہ  •  INV-'+pad3(v.no),CW/2,y+112,'#bfe3ea',30,'center');y+=180;
+T('کسٹمر: '+v.name,CR-10,y+20,'#222',36,'right',620);T('تاریخ: '+fmtDate(v.date),CL+10,y+20,'#222',30,'left');if(v.phone)T('فون: '+v.phone,CR-10,y+70,'#222',30);if(OWN())T('یوزر: '+OWN(),CL+10,y+70,'#222',30,'left',520);y+=115;hd();
+v.items.forEach(function(it,i){if(y>CH-420){np();hd()}x.fillStyle='#ddd';x.fillRect(CL,y+58,CR-CL,2);T(String(i+1),CR-16,y+30,'#555',28);T(it.n,CR-80,y+30,'#222',30,'right',480);T(String(it.q),540,y+30,'#222',30,'center');T(fmt(it.r),390,y+30,'#222',30,'center');T(fmt(it.q*it.r),200,y+30,'#222',30,'center');y+=60});
+if(y>CH-360)np();y+=20;
+[['کل رقم',fmt(tt),'#114e5c'],['ادا شدہ',fmt(v.paid),'#228b4a'],['باقی',fmt(due),due>0?'#c0392b':'#228b4a']].forEach(function(r){RR(CL+300,y,CR-CL-300,64,r[2]);T(r[0],CR-20,y+32,'#fff',32);T(r[1],CL+330,y+32,'#fff',34,'left');y+=74});
+T(due>0?'':'✔ مکمل ادا شدہ',CW/2,y+20,'#228b4a',34,'center');
+T('['+STAMP+']',CW/2,CH-60,'#777',24,'center');return pg}
+function vFile(id,kind){var v=ivById(id);if(!v)return;var pg;try{pg=drawInvoice(v)}catch(e){showToast('خرابی: '+errMsg(e),true);return}var nm='MMDigi-INV-'+pad3(v.no);
+if(kind=='pdf')Promise.all(pg.map(jbytes)).then(function(js){showResult([new File([makePDF(js)],nm+'.pdf',{type:'application/pdf'})],pg,'انوائس PDF تیار ہے')}).catch(function(e){showToast('خرابی: '+errMsg(e),true)});
+else Promise.all(pg.map(jb)).then(function(bs){showResult(bs.map(function(b,i){return new File([b],nm+(bs.length>1?'-'+(i+1):'')+'.jpg',{type:'image/jpeg'})}),pg,'انوائس تصویر تیار ہے')}).catch(function(e){showToast('خرابی: '+errMsg(e),true)})}
+/* ===== ایکسپینسز ===== */
+var CATS=['مزدوری','میٹریل','بجلی بل','کھانا','سفر','کرایہ','دیگر'];
+function catList(){var c=CATS.concat(getStore('mmdg_cats'));D.forEach(function(x){if(x.cat&&c.indexOf(x.cat)<0)c.push(x.cat)});return c}
+function xAdd(){var a=parseFloat($('xAmt').value);if(!a||a<=0){showToast('درست رقم لکھیں',true);return}
+var nc=$('xNew').value.trim(),cat=nc||$('xCat').value;if(nc){var cs=getStore('mmdg_cats');if(cs.indexOf(nc)<0&&CATS.indexOf(nc)<0){cs.push(nc);setStore('mmdg_cats',cs)}}
+D.push({id:Date.now(),type:'out',amt:a,note:$('xNote').value.trim(),date:$('xDate').value||today(),cat:cat});$('xAmt').value='';$('xNew').value='';$('xNote').value='';save();render();showToast('ایکسپینس محفوظ ہو گیا (خرچہ میں بھی شامل)')}
+function xRender(){var cur=$('xCat').value;$('xCat').innerHTML=catList().map(function(c){return '<option>'+esc(c)+'</option>'}).join('');if(cur)$('xCat').value=cur;
+var m=$('xMon').value,l=D.filter(function(x){return x.type=='out'&&(!m||x.date.slice(0,7)==m)}),sum={},tt=0;
+l.forEach(function(x){var k=x.cat||'عام';sum[k]=(sum[k]||0)+x.amt;tt+=x.amt});
+var ks=Object.keys(sum).sort(function(a,b){return sum[b]-sum[a]});
+$('xSum').innerHTML=ks.map(function(k){var pc=tt?Math.round(sum[k]*100/tt):0;return '<div class="item"><div style="flex:1"><b>'+esc(k)+'</b> <small>'+pc+'%</small><div style="background:#C0392B;height:6px;width:'+pc+'%;border-radius:3px;margin-top:3px"></div></div><b class="out">'+fmt(sum[k])+'</b></div>'}).join('')+(ks.length?line('کل ایکسپینس',tt,'out'):'<small>اس مدت میں کوئی خرچہ نہیں</small>');
+$('xList').innerHTML=sortNew(l).map(function(x){return '<div class="item"><div><b>'+fmt(x.amt)+'</b> <small>['+esc(x.cat||'عام')+']</small><br><small>'+dateSpan(x.date)+' '+esc(x.note)+'</small></div><div><button class="edt" onclick="editD('+x.id+')">✎</button><button class="del" onclick="delD('+x.id+')">✕</button></div></div>'}).join('')||'<small>ابھی کوئی اندراج نہیں</small>'}
+var _r0=render;render=function(){_r0();vRender();xRender()};
+function tab(n){for(var i=1;i<=7;i++){$('p'+i).classList.toggle('hide',i!=n);$('t'+i).classList.toggle('on',i==n)}$('sqWrap').classList.toggle('hide',n>3&&n!=7?true:n==7);render()}
+$('xMon').value=today().slice(0,7);vAddRow();$('vDate').value=today();
+setTimeout(function(){var s=$('splash');s.style.opacity=0;setTimeout(function(){s.remove()},750)},3000);
+
+function OWN(){return (localStorage.getItem('mmdg_owner')||'').trim()}
+function callNow(){try{window.location.href='tel:+923026720607'}catch(e){}setTimeout(function(){if(!document.hidden){try{navigator.clipboard.writeText('+923026720607')}catch(e){}showToast('کال نہ لگے تو نمبر کاپی ہو گیا: +923026720607',true)}},1500)}
+function waNow(){var w=window.open('https://wa.me/923026720607','_blank');if(!w){try{window.location.href='https://wa.me/923026720607'}catch(e){}}}
+setTimeout(function(){if(!OWN()&&!localStorage.getItem('mmdg_ownask')){localStorage.setItem('mmdg_ownask','1');var m=dlg('<h3>👤 آپ کا نام</h3><small>اسٹیٹمنٹ اور انوائس پر یوزر کے طور پر لکھا جائے گا</small><input id="oN" placeholder="آپ کا نام"><button class="btn b-st" id="oOk">محفوظ کریں</button><button class="btn b-copy" id="oNo">بعد میں</button>');m.querySelector('#oNo').onclick=function(){m.remove()};m.querySelector('#oOk').onclick=function(){var v=m.querySelector('#oN').value.trim();if(!v){showToast('نام لکھیں',true);return}localStorage.setItem('mmdg_owner',v);m.remove();showToast('نام محفوظ ہو گیا')}}},3900);
+$('sTo').value=today();updateBar();render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
